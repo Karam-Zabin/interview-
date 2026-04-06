@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview - Auth</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <!-- LEFT SIDE - Hero Section -->
+    <div class="left">
+        <div class="brand">
+            <i class="fas fa-brain brand-icon"></i>
+            <h1> Interview</h1>
+        </div>
+        <p class="hero-text">Practice interviews with cutting-edge AI and elevate your skills to the next level 🚀</p>
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-bolt"></i>
+                <span>Real-time feedback</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-chart-line"></i>
+                <span>Performance analytics</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-users"></i>
+                <span>500K+ users</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE - Forms -->
+    <div class="right">
+        <div class="form-container">
+            <div class="form-tabs">
+                <button class="tab-btn active" data-form="signIn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Sign In
+                </button>
+                <button class="tab-btn" data-form="signUp">
+                    <i class="fas fa-user-plus"></i>
+                    Sign Up
+                </button>
+            </div>
+
+            <!-- Sign In Form -->
+            <form id="signInForm" class="auth-form active">
+                
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input id="emailIn" type="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input id="passwordIn" type="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input id="remember" type="checkbox">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="submit-btn primary">
+                    <span class="btn-text">Sign In</span>
+                    <div class="btn-loader">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </button>
+
+            </form>
+
+            <!-- Sign Up Form -->
+            <!-- Sign Up Form - محدث -->
+<form id="signUpForm" class="auth-form">
+    
+
+    <div class="input-group">
+        <label>Full Name</label>
+        <div class="input-wrapper">
+            <i class="fas fa-user input-icon"></i>
+            <input id="nameUp" type="text" placeholder="Enter your full name" required>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Email</label>
+        <div class="input-wrapper">
+            <i class="fas fa-envelope input-icon"></i>
+            <input id="emailUp" type="email" placeholder="Enter your email" required>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <div class="input-wrapper">
+            <i class="fas fa-lock input-icon"></i>
+            <input id="passwordUp" type="password" placeholder="Enter password" required>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Confirm Password</label>
+        <div class="input-wrapper">
+            <i class="fas fa-lock input-icon"></i>
+            <input id="confirmUp" type="password" placeholder="Confirm password" required>
+        </div>
+    </div>
+
+    <!-- Terms Checkbox -->
+    <div class="terms-container">
+        <label class="checkbox-container">
+            <input id="terms" type="checkbox" required>
+            <span class="checkmark"></span>
+            I agree to the <a href="#" class="terms-link">Terms & Conditions</a>
+        </label>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="submit-btn primary">
+        <span class="btn-text">Create Account</span>
+        <div class="btn-loader">
+            <i class="fas fa-spinner fa-spin"></i>
+        </div>
+    </button>
+</form>
+        </div>
+    </div>
+</div>
+
+
+<script src="auth.js"></script>
+
+</body>
+</html>

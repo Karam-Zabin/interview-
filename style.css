@@ -1,0 +1,569 @@
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --success: #10b981;
+    --warning: #f59e0b;
+    --dark: #1a1a2e;
+    --glass: rgba(255, 255, 255, 0.1);
+    --shadow: 0 25px 45px rgba(0,0,0,0.1);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background Animation */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,119,198,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120,219,255,0.2) 0%, transparent 50%);
+    animation: float 20s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes float {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+    50% { transform: scale(1.1) rotate(180deg); opacity: 0.4; }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    display: flex;
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* LEFT SIDE - Hero */
+.left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 80px;
+    color: white;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.brand-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--primary-gradient);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: var(--shadow);
+}
+
+.left h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #00f5a0, #00d9f5, #667eea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+}
+
+.hero-text {
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.9);
+    margin: 25px 0 40px;
+    line-height: 1.6;
+    max-width: 400px;
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.8);
+}
+
+.feature i {
+    color: #00f5a0;
+    font-size: 1.1rem;
+}
+
+/* RIGHT SIDE - Forms */
+.right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+
+
+/* Form Tabs */
+.form-tabs {
+    display: flex;
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 4px;
+    margin-bottom: 30px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    background: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab-btn:hover {
+    color: #1e293b;
+    transform: translateY(-1px);
+}
+
+.tab-btn.active {
+    background: white;
+    color: #1e293b;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+/* Auth Forms */
+.auth-form {
+    display: none;
+    animation: slideIn 0.4s ease;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.form-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.form-header p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* Input Groups */
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    color: #374151;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 18px;
+    color: #9ca3af;
+    font-size: 18px;
+    z-index: 2;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 16px 20px 16px 55px;
+    border: 2px solid #e5e7eb;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    background: #fafbfc;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 10px 30px rgba(102,126,234,0.15);
+    transform: translateY(-1px);
+}
+
+/* Form Options */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0;
+    font-size: 14px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #d1d5db;
+    border-radius: 6px;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.checkbox-container input:checked + .checkmark {
+    background: #10b981;
+    border-color: #10b981;
+}
+
+.checkbox-container input:checked + .checkmark::after {
+    content: '✔';
+    position: absolute;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.forgot-link, .terms-link {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.forgot-link:hover, .terms-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.submit-btn.primary {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+}
+
+.submit-btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(102,126,234,0.5);
+}
+
+.submit-btn.primary:active {
+    transform: translateY(0);
+}
+
+.btn-loader {
+    display: none;
+}
+
+.submit-btn.loading .btn-text {
+    opacity: 0;
+}
+
+.submit-btn.loading .btn-loader {
+    display: inline-block;
+}
+
+/* Divider */
+.divider {
+    text-align: center;
+    margin: 30px 0;
+    position: relative;
+    color: #9ca3af;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e5e7eb;
+    z-index: 1;
+}
+
+.divider span {
+    background: white;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+    font-size: 14px;
+}
+
+/* Social Buttons */
+.social-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.social-btn {
+    flex: 1;
+    padding: 14px;
+    border: 2px solid #e5e7eb;
+    background: white;
+    border-radius: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 15px;
+}
+
+.social-btn:hover {
+    border-color: #3b82f6;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 25px rgba(59,130,246,0.15);
+}
+
+.social-btn.google:hover { border-color: #db4437; }
+.social-btn.github:hover { border-color: #333; }
+
+/* Terms */
+.terms-container {
+    margin: 25px 0;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.terms-container a {
+    color: #3b82f6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    .left {
+        padding: 40px 20px;
+        text-align: center;
+        align-items: center;
+    }
+    
+    .right {
+        padding: 20px;
+    }
+    
+    .form-container {
+        max-width: 100%;
+        padding: 30px 25px;
+    }
+}
+
+/* Notifications */
+.notification {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    transform: translateX(400px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10000;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    max-width: 350px;
+}
+
+.notification.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.notification-success {
+    background: rgba(16, 185, 129, 0.95);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: white;
+}
+
+.notification-error {
+    background: rgba(239, 68, 68, 0.95);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: white;
+}
+
+.notification i {
+    font-size: 20px;
+}
+
+/* Input Focus Animation */
+.input-group.focused .input-wrapper {
+    transform: translateY(-2px);
+}
+
+/* Responsive Tabs */
+@media (max-width: 768px) {
+    .form-tabs {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .tab-btn {
+        justify-content: center;
+    }
+}
+
+/* تعديل لجعل الصفحة قابلة للتمرير إذا كان النموذج طويلاً */
+body {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto; /* السماح بالتمرير العمودي */
+    display: flex;
+    align-items: center;
+}
+
+/* تحسين الحاويات لتوسيط المحتوى */
+.container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center; /* توسيط عمودي */
+}
+
+/* تقليل الحوامش (Margins) داخل الـ Sign Up ليكون أكثر تراصاً */
+#signUpForm .input-group {
+    margin-bottom: 15px; /* تقليل المسافة بين الحقول */
+}
+
+/* تحسين مظهر التنسيق للحقول لتشبه الصورة */
+.input-wrapper input {
+    padding: 14px 20px 14px 50px; /* تقليل البادنج قليلاً */
+    background: #ffffff; /* جعل الخلفية بيضاء صريحة كالصورة */
+    border: 1px solid #e2e8f0;
+}
+
+/* تنسيق خانة الشروط والأحكام */
+.terms-container {
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+}
+
+.terms-container .checkbox-container {
+    font-size: 13px;
+    color: #4b5563;
+}
+
+/* تحسين استجابة الجوال */
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto;
+    }
+    .container {
+        flex-direction: column;
+        padding: 40px 20px;
+    }
+    .left {
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+}
+
+

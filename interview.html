@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interviewer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="interview.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <i class="fas fa-brain"></i>
+            <h1> Interviewer</h1>
+            
+        </div>
+
+        <div id="interview">
+            <div class="progress-container">
+                <div class="progress">
+                    <div id="progressFill" class="progress-fill" style="width: 10%"></div>
+                </div>
+                <div class="counter" id="questionCounter">1 / 10</div>
+            </div>
+
+            <div class="question-card">
+                <div class="welcome-message">
+                    🎯 اضغط "الإجابة التالية" لبدء المقابلة!<br>
+                    <small>Ctrl+Enter للإرسال السريع | 8 أسئلة</small>
+                </div>
+                
+                <div id="questionText">جاري تحميل السؤال الأول...</div>
+                <div id="questionFeedback" class="hidden"></div>
+                
+                <div class="input-group">
+                    <textarea 
+                        id="answerInput" 
+                        placeholder="اكتب إجابتك هنا بوضوح وثقة... 💪"
+                        maxlength="1000"
+                    ></textarea>
+                    <div class="chars-count" id="charsCount">0 / 1000</div>
+                </div>
+                
+                <div class="btn-group">
+                    <button id="nextBtn" class="next-btn" disabled>
+                        <i class="fas fa-arrow-left"></i>
+                        الإجابة التالية
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultsScreen" class="question-card hidden">
+            <i class="fas fa-trophy" style="font-size: 5rem; color: #feca57; margin-bottom: 2rem;"></i>
+            <div id="finalScore">0/10</div>
+            <div id="finalFeedback"></div>
+            <div class="btn-group">
+                <button onclick="restartInterview()" class="next-btn">
+                    <i class="fas fa-redo"></i> مقابلة جديدة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="interview.js"></script>
+</body>
+</html>
